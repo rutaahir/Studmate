@@ -1,0 +1,6 @@
+{
+  "name": "StudMate",
+  "description": "Global two-sided marketplace and trusted mediator helping international students relocate abroad with verified housing, tiffin, jobs, and arrival essentials.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

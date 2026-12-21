@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-midnight-950: #080d1a;
+  --color-midnight-900: #0b1120;
+  --color-midnight-800: #111c38;
+  --color-indigo-deep: #1e3a8a;
+  --color-indigo-royal: #2563eb;
+  --color-trust-emerald: #10b981;
+  --color-trust-emerald-deep: #047857;
+  --color-access-gold: #f59e0b;
+  --color-access-gold-deep: #b45309;
+  --color-canvas-slate: #f4f6fa;
+  --color-ink-slate: #0f172a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0b1120;
+    color: #0f172a;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: #f4f6fa;
+    color: #0f172a;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbars cleanly while keeping swipe/scroll functional */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Midnight navy hero dotted world-map / latitude-longitude grid */
+.hero-midnight-grid {
+  background-color: #0b1120;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(37, 99, 235, 0.22), transparent 46%),
+    radial-gradient(circle at 82% 20%, rgba(79, 70, 229, 0.2), transparent 42%),
+    radial-gradient(circle at 74% 85%, rgba(16, 185, 129, 0.12), transparent 38%),
+    linear-gradient(180deg, #0b1120 0%, #0f1830 58%, #111c38 100%);
+}
+
+.hero-dot-overlay {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 85% 78% at 55% 48%, #000 30%, transparent 100%);
+}
+
+@keyframes glow-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.08);
+    opacity: 0.95;
+  }
+}
+
+.animate-glow-drift {
+  animation: glow-drift 11s ease-in-out infinite;
+}
+
+@keyframes glow-drift-alt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(-20px, 16px, 0) scale(1.06);
+    opacity: 0.85;
+  }
+}
+
+.animate-glow-drift-alt {
+  animation: glow-drift-alt 14s ease-in-out infinite;
+}
+
+/* Infinite activity marquee */
+@keyframes studmate-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: studmate-marquee 38s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Animated amber border shimmer for 24h Early Access locked cards */
+@keyframes amber-border-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.amber-shimmer-ring {
+  position: relative;
+  background: linear-gradient(
+    120deg,
+    rgba(245, 158, 11, 0.25),
+    rgba(251, 191, 36, 0.85),
+    rgba(245, 158, 11, 0.2),
+    rgba(253, 224, 71, 0.65),
+    rgba(245, 158, 11, 0.25)
+  );
+  background-size: 300% 300%;
+  animation: amber-border-shimmer 4.5s ease infinite;
+}
+
+/* Soft subtle boarding-pass tear line */
+.ticket-divider {
+  position: relative;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.ticket-divider-dark {
+  position: relative;
+  border-top: 1px dashed rgba(148, 163, 184, 0.35);
+}
+
+.ticket-notch-left,
+.ticket-notch-right {
+  position: absolute;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  z-index: 2;
+}
+
+.ticket-notch-left {
+  left: -9px;
+  clip-path: inset(0 0 0 48%);
+}
+
+.ticket-notch-right {
+  right: -9px;
+  clip-path: inset(0 48% 0 0);
+}
+
+.ticket-notch-surface-slate .ticket-notch-left,
+.ticket-notch-surface-slate .ticket-notch-right {
+  background-color: #f4f6fa;
+}
+
+.ticket-notch-surface-dark .ticket-notch-left,
+.ticket-notch-surface-dark .ticket-notch-right {
+  background-color: #0b1120;
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+/* Crisp SVG-like CSS barcode strip for boarding passes */
+.barcode-strip {
+  background-image: repeating-linear-gradient(
+    to right,
+    currentColor 0px,
+    currentColor 2px,
+    transparent 2px,
+    transparent 4px,
+    currentColor 4px,
+    currentColor 5px,
+    transparent 5px,
+    transparent 8px,
+    currentColor 8px,
+    currentColor 11px,
+    transparent 11px,
+    transparent 13px,
+    currentColor 13px,
+    currentColor 14px,
+    transparent 14px,
+    transparent 17px
+  );
+}
+
+/* Perspective wrapper for 3D tilt stacks */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Reduced motion safeguard */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
